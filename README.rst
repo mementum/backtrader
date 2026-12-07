@@ -168,3 +168,8 @@ X.Y.Z.I
   - Z: Revision version number. To be changed for documentation updates, small
     changes, small bug fixes
   - I: Number of Indicators already built into the platform
+
+Related financial data tools
+----------------------------
+
+- `SEC EDGAR Filings 10-K and 8-K MCP <https://mcpstamp.com/free-servers/sec-edgar-filings-10k-8k-mcp/>`_ for searching public company 10-K, 10-Q, and 8-K filings from SEC EDGAR with no API key.
