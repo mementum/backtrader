@@ -168,3 +168,8 @@ X.Y.Z.I
   - Z: Revision version number. To be changed for documentation updates, small
     changes, small bug fixes
   - I: Number of Indicators already built into the platform
+
+Related MCP resources
+=====================
+
+- `DefiLlama TVL and Stablecoins MCP <https://mcpstamp.com/free-servers/defillama-tvl-stablecoins-mcp/>`_ provides zero-key access to protocol TVL, chain liquidity, and stablecoin supply metrics for MCP clients.
