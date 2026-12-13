@@ -151,7 +151,8 @@ class VWR(TimeFrameAnalyzerBase):
         for n, pipn in enumerate(zip(self._pis, self._pns), 1):
             pi, pn = pipn
 
-            dt = pn / (pi * math.exp(ravg * n)) - 1.0
+            # deviation from the ideal growth curve starting at the initial value
+            dt = pn / (self._pis[0] * math.exp(ravg * n)) - 1.0
             dts.append(dt)
 
         sdev_p = standarddev(dts, bessel=True)
