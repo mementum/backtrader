@@ -98,12 +98,26 @@ class Calmar(bt.TimeFrameAnalyzerBase):
         else:
             self._values.append(self.strategy.broker.fundvalue)
 
+    def _window_maxdd(self):
+        # Maximum drawdown (in percent, as in TimeDrawDown) over the same
+        # rolling window of values used for the return in the numerator.
+        # Peaks and troughs that have left the window are discarded.
+        peak, mdd = float('-inf'), 0.0
+        for value in self._values:
+            if value != value:  # NaN padding before the window is full
+                continue
+            if value > peak:
+                peak = value
+            elif peak > 0:
+                mdd = max(mdd, 100.0 * (peak - value) / peak)
+        return mdd
+
     def on_dt_over(self):
-        self._mdd = max(self._mdd, self._maxdd.maxdd)
         if not self._fundmode:
             self._values.append(self.strategy.broker.getvalue())
         else:
             self._values.append(self.strategy.broker.fundvalue)
+        self._mdd = self._window_maxdd()
         rann = math.log(self._values[-1] / self._values[0]) / len(self._values)
         self.calmar = calmar = rann / (self._mdd or float('Inf'))
 
